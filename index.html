@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz San Valentín ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(to top, #ffd6e8 0%, #87CEEB 70%);
+  position:relative;
+}
+
+/* SOL */
+.sun{
+  position:absolute;
+  top:60px;
+  right:100px;
+  width:120px;
+  height:120px;
+  background: radial-gradient(circle, #FFD700 50%, #FFA500);
+  border-radius:50%;
+  box-shadow:0 0 80px #FFD700;
+  animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+  from{ box-shadow:0 0 50px #FFD700;}
+  to{ box-shadow:0 0 110px #FFD700;}
+}
+
+/* NUBES */
+.cloud{
+  position:absolute;
+  top:130px;
+  left:-200px;
+  width:150px;
+  height:70px;
+  background:white;
+  border-radius:50px;
+  animation:moveCloud 70s linear infinite;
+}
+
+.cloud::before{
+  content:"";
+  position:absolute;
+  top:-35px;
+  left:25px;
+  width:80px;
+  height:80px;
+  background:white;
+  border-radius:50%;
+}
+
+.cloud::after{
+  content:"";
+  position:absolute;
+  top:-25px;
+  right:25px;
+  width:60px;
+  height:60px;
+  background:white;
+  border-radius:50%;
+}
+
+@keyframes moveCloud{
+  from{ transform:translateX(0);}
+  to{ transform:translateX(2300px);}
+}
+
+/* AVIÓN */
+.plane-container{
+  position:absolute;
+  top:180px;
+  left:-400px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  animation:fly 25s linear infinite;
+}
+
+.plane{
+  font-size:40px;
+}
+
+.banner{
+  background:white;
+  padding:8px 20px;
+  border-radius:10px;
+  font-size:18px;
+  font-weight:bold;
+  color:#d60000;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes fly{
+  from{ transform:translateX(0);}
+  to{ transform:translateX(2500px);}
+}
+
+/* CONTENEDOR */
+.center-container{
+  position:absolute;
+  top:55%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  z-index:5;
+}
+
+/* SOBRE */
+.envelope{
+  position:relative;
+  width:340px;
+  height:220px;
+  cursor:pointer;
+  perspective:1000px;
+}
+
+/* Base del sobre */
+.envelope-base{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:100%;
+  background:white;
+  border-radius:6px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.3);
+  z-index:2;
+}
+
+/* Tapa */
+.envelope-flap{
+  position:absolute;
+  top:0;
+  width:100%;
+  height:110px;
+  background:#f08080;
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+  transform-origin:top;
+  transition:transform 0.8s ease;
+  z-index:4;
+}
+
+/* Carta */
+.letter{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translate(-50%, 0); /* empieza dentro */
+  width:300px;
+  height:180px;
+  background:#fffaf0;
+  padding:20px;
+  text-align:center;
+  border-radius:8px;
+  font-size:14px;
+  line-height:1.5;
+  opacity:0; /* invisible antes del click */
+  transition:transform 1s ease, opacity 0.5s ease 0.2s;
+  z-index:5; /* encima de la base */
+}
+
+/* Animación al abrir */
+.envelope.open .envelope-flap{
+  transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+  transform:translate(-50%, -260px); /* sube completa */
+  opacity:1; /* aparece al salir */
+}
+
+/* CÉSPED */
+.ground{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:160px;
+  background:#3cb371;
+  z-index:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+<div class="cloud"></div>
+
+<div class="plane-container">
+  <div class="plane">✈️</div>
+  <div class="banner">Feliz San Valentín ❤️</div>
+</div>
+
+<div class="center-container">
+  <div class="envelope" onclick="openEnvelope(this)">
+    <div class="envelope-base"></div>
+    <div class="envelope-flap"></div>
+    <div class="letter">
+      Feliz 14 amor mío 💖<br><br>
+      Espero este sea el primero de muchos a tu lado y nunca dudes que siempre te amo y siempre lo haré.<br><br>
+      Siempre tendrás toda mi atención y amor para ti.<br><br>
+      Te amo mucho y nunca lo dudes corazón mío ❤️
+    </div>
+  </div>
+</div>
+
+<div class="ground"></div>
+
+<script>
+function openEnvelope(element){
+  element.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
